@@ -628,6 +628,9 @@ private struct LiquidGlassModifier<S: Shape>: ViewModifier {
     let shape: S
     let interactive: Bool
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    /// Settings ▸ Lab: the hand-drawn glass below iOS 26. Read reactively so one flip in
+    /// Settings re-renders every chrome surface at once. Default ON — opting out is the point.
+    @AppStorage(NoopGlassBackport.defaultsKey) private var glassBackport = true
 
     @ViewBuilder
     func body(content: Content) -> some View {
@@ -641,6 +644,11 @@ private struct LiquidGlassModifier<S: Shape>: ViewModifier {
                 } else {
                     content.glassEffect(.regular, in: shape)
                 }
+            } else if glassBackport {
+                // Liquid Glass, drawn by hand where the system has none (iOS 17-25): the
+                // same one material blur the plain frost paid for, plus a lit rim, a lens
+                // and a hairline, so floating chrome reads as glass instead of frost.
+                content.noopBackportedGlass(in: shape)
             } else {
                 content.background(.ultraThinMaterial, in: shape)
             }

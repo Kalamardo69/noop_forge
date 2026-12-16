@@ -158,6 +158,11 @@ private struct SettingsPageContent: View, Equatable {
     @AppStorage(PuffinExperiment.whoop4Spo2CandidateKey) private var whoop4Spo2CandidateEnabled = false
     @AppStorage(RhythmAgeFeature.defaultsKey) private var rhythmAgeEnabled = false
 
+    /// Lab: the hand-drawn Liquid Glass below iOS 26 (see `NoopGlassBackport`). Default ON —
+    /// opting out is the point. The row itself only renders below iOS 26, where the switch
+    /// would otherwise do nothing.
+    @AppStorage(NoopGlassBackport.defaultsKey) private var liquidGlassBackport = true
+
     /// Opt-in WHOOP 5/MG protocol experiments (off by default). See [PuffinExperiment].
     @AppStorage(PuffinExperiment.defaultsKey) private var puffinExperiments = false
 
@@ -4802,6 +4807,17 @@ private struct SettingsPageContent: View, Equatable {
                         }
                     }
             }
+            #if os(iOS)
+            // The one Lab switch that is ON by default: it keeps the iOS 26 look on the
+            // versions the system cannot draw it on, rather than unlocking something new.
+            if #unavailable(iOS 26.0, *) {
+                SettingsListGroup(title: "Liquid Glass",
+                                  info: Text("The iOS 26 crystal look on the app's floating chrome, drawn by NOOP where the system has no glass (below iOS 26). On by default.")) {
+                    labToggle("cube.transparent", "Liquid Glass look", isOn: $liquidGlassBackport,
+                              blurb: "Buttons, bars and search fields get the frosted, lit look of iOS 26: a bright top rim, a faint lens and a fine edge, layered by hand on the same blur. Turn it off for the plain frost.")
+                }
+            }
+            #endif
             SettingsListGroup(title: "Sleep stages (test)",
                               info: Text("Which method sorts your night into light, deep, REM and awake. Switching recalculates all nights; your recorded data and your sleep corrections stay.")) {
                 FormRow(icon: SettingsIcon("bed.double.fill"), label: "Method") { sleepStagingRecipePicker }

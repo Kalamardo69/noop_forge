@@ -4096,14 +4096,14 @@ private struct LiquidSyncLine: View {
 
 private extension View {
     /// Platform-owned Home-header button chrome. iOS 26 supplies the interactive Liquid Glass button
-    /// material; macOS and older iOS keep the same circular geometry with a native system material.
+    /// material; iOS 17-25 take the shared hand-drawn backport (`liquidGlass`, Settings ▸ Lab);
+    /// macOS keeps the same circular geometry with a native system material.
     @ViewBuilder
     func nativeLiquidGlassHeaderButton() -> some View {
         self.nativeLiquidGlassButtonChrome(controlSize: .small) {
             self
                 .buttonStyle(LiquidPressStyle())
-                .background(.ultraThinMaterial, in: Circle())
-                .overlay(Circle().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
+                .liquidGlass(in: Circle())
         }
     }
 
@@ -4126,8 +4126,7 @@ private extension View {
         } else {
             self
                 .buttonStyle(LiquidPressStyle())
-                .background(.ultraThinMaterial, in: Capsule())
-                .overlay(Capsule().strokeBorder(.white.opacity(0.16), lineWidth: 0.8))
+                .liquidGlass(in: Capsule())
         }
         #else
         self

@@ -360,7 +360,7 @@ private struct ActiveSessionMiniBarHost: ViewModifier {
             content.overlay(alignment: .bottom) {
                 if visible {
                     ActiveSessionMiniBar()
-                        .background(StrandPalette.surfaceRaised, in: Capsule())
+                        .liquidGlass(in: Capsule())
                         .overlay(Capsule().noopRestingRim())
                         .padding(.horizontal, NoopMetrics.screenPadding)
                         .padding(.bottom, 58)

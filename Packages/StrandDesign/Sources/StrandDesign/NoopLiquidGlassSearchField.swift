@@ -3,9 +3,10 @@ import SwiftUI
 // MARK: - Native Liquid Glass search field
 //
 // Shared search chrome for every in-app filter/search bar. iOS 26 uses the platform
-// `glassEffect` capsule; macOS and older iOS keep a solid elevated pill (not a
-// hand-rolled blur stack). Liquid Glass is intentionally iOS-only — macOS stays on
-// the standard surface. Clear control, magnifying-glass glyph, and accessibility
+// `glassEffect` capsule; iOS 17-25 take the shared hand-drawn Liquid Glass backport
+// when its Lab switch is on, else the solid elevated pill (not a hand-rolled blur
+// stack). Liquid Glass is intentionally iOS-only — macOS stays on the standard surface.
+// Clear control, magnifying-glass glyph, and accessibility
 // wiring stay identical across call sites.
 
 /// Full-width rounded search field with native Liquid Glass on iOS 26+.
@@ -69,9 +70,10 @@ public struct NoopLiquidGlassSearchField: View {
 }
 
 public extension View {
-    /// Capsule Liquid Glass search chrome. iOS 26 uses interactive `glassEffect`; macOS and older
-    /// iOS use the shared elevated pill surface. Glass APIs stay behind `#if os(iOS)` so macOS
-    /// (deployment 13) never type-checks or applies Liquid Glass.
+    /// Capsule Liquid Glass search chrome. iOS 26 uses interactive `glassEffect`; iOS 17-25 use
+    /// the hand-drawn backport when its Lab switch is on, else the shared elevated pill surface.
+    /// Glass APIs stay behind `#if os(iOS)` so macOS (deployment 13) never type-checks or
+    /// applies Liquid Glass.
     ///
     /// Honours Settings ▸ Accessibility ▸ Reduce Transparency by falling back to the same opaque pill
     /// the pre-26 path uses. `glassEffect` is real-time translucency and does not opt out of that
@@ -106,18 +108,10 @@ public extension View {
     }
 
     /// Interactive circular `glassEffect` finish layer (e.g. Home profile photo over glass).
-    /// No-op outside iOS 26 so macOS never imports the glass path.
-    @ViewBuilder
+    /// iOS 26 takes the real glass; iOS 17-25 take the shared hand-drawn backport when its
+    /// Lab switch is on; macOS and an opted-out iOS stay as the caller drew them.
     func nativeLiquidGlassCircleFinish() -> some View {
-        #if os(iOS)
-        if #available(iOS 26.0, *) {
-            self.glassEffect(.regular.interactive(), in: Circle())
-        } else {
-            self
-        }
-        #else
-        self
-        #endif
+        modifier(NoopCircleFinishChrome())
     }
 
     @ViewBuilder
@@ -135,17 +129,42 @@ public extension View {
 /// call site forgets it.
 private struct NoopSearchChrome: ViewModifier {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    /// The Lab switch, read reactively so a flip in Settings re-renders every search field.
+    @AppStorage(NoopGlassBackport.defaultsKey) private var glassBackport = true
 
     @ViewBuilder
     func body(content: Content) -> some View {
         #if os(iOS)
         if #available(iOS 26.0, *), !reduceTransparency {
             content.glassEffect(.regular.interactive(), in: Capsule())
+        } else if glassBackport, !reduceTransparency {
+            // Liquid Glass, drawn by hand where the system has none (iOS 17-25).
+            content.noopBackportedGlass(in: Capsule())
         } else {
             content.noopStandardSearchChrome()
         }
         #else
         content.noopStandardSearchChrome()
+        #endif
+    }
+}
+
+/// The circle finish's chrome, as a modifier so the Lab switch can be read reactively.
+private struct NoopCircleFinishChrome: ViewModifier {
+    @AppStorage(NoopGlassBackport.defaultsKey) private var glassBackport = true
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        if #available(iOS 26.0, *) {
+            content.glassEffect(.regular.interactive(), in: Circle())
+        } else if glassBackport {
+            content.noopBackportedGlass(in: Circle())
+        } else {
+            content
+        }
+        #else
+        content
         #endif
     }
 }

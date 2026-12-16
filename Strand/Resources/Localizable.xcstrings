@@ -70257,6 +70257,238 @@
         }
       }
     },
+    "Liquid Glass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquides Glas"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cristal líquido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verre liquide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cristallo liquido"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Płynne szkło"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cristal líquido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жидкое стекло"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "液态玻璃"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "液態玻璃"
+          }
+        }
+      }
+    },
+    "Liquid Glass look" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liquides-Glas-Look"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspecto cristal líquido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspect verre liquide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspetto cristallo liquido"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wygląd płynnego szkła"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspecto cristal líquido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вид «жидкое стекло»"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "液态玻璃外观"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "液態玻璃外觀"
+          }
+        }
+      }
+    },
+    "The iOS 26 crystal look on the app's floating chrome, drawn by NOOP where the system has no glass (below iOS 26). On by default." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Liquides-Glas-Look von iOS 26 für die schwebenden Bedienelemente der App, gezeichnet von NOOP, wo das System kein Glas kennt (unter iOS 26). Standardmäßig ein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El aspecto cristal de iOS 26 en el cromo flotante de la app, dibujado por NOOP donde el sistema no tiene cristal (antes de iOS 26). Activado por defecto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'aspect verre liquide d'iOS 26 sur les éléments flottants de l'app, dessiné par NOOP là où le système n'a pas de verre (avant iOS 26). Activé par défaut."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'aspetto cristallo liquido di iOS 26 sugli elementi fluttuanti dell'app, disegnato da NOOP dove il sistema non ha cristalli (prima di iOS 26). Attivo per impostazione predefinita."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kryształowy wygląd iOS 26 na pływających elementach aplikacji, rysowany przez NOOP tam, gdzie system nie zna szkła (przed iOS 26). Domyślnie włączony."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O aspeto cristal do iOS 26 no cromo flutuante da app, desenhado pela NOOP onde o sistema não tem vidro (antes do iOS 26). Ativado por defeito."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вид «жидкого стекла» iOS 26 на плавающих элементах приложения, отрисованный NOOP там, где система не умеет рисовать стекло (до iOS 26). Включён по умолчанию."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26 的液态玻璃外观应用于 App 的悬浮界面元素：在系统不支持玻璃效果的版本（iOS 26 以下）由 NOOP 绘制。默认开启。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS 26 的液態玻璃外觀應用於 App 的懸浮介面元素：在系統不支援玻璃效果的版本（iOS 26 以下）由 NOOP 繪製。預設開啟。"
+          }
+        }
+      }
+    },
+    "Buttons, bars and search fields get the frosted, lit look of iOS 26: a bright top rim, a faint lens and a fine edge, layered by hand on the same blur. Turn it off for the plain frost." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knöpfe, Leisten und Suchfelder erhalten den frostigen, beleuchteten Look von iOS 26: hell leuchtender oberer Rand, dezente Linse und feine Kante, von Hand über derselben Unschärfe geschichtet. Für schlichten Frost ausschalten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los botones, las barras y los buscadores ganan el aspecto esmerilado e iluminado de iOS 26: borde superior brillante, una lente sutil y un filo fino, dibujados a mano sobre el mismo desenfoque. Apágalo para el esmerilado simple."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boutons, barres et champs de recherche prennent l'aspect givré et lumineux d'iOS 26 : rebord supérieur brillant, lentille discrète et arête fine, posés à la main sur le même flou. Désactivez-le pour retrouver le givrage simple."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottoni, barre e campi di ricerca prendono l'aspetto satinato e luminoso di iOS 26: bordo superiore acceso, lente delicata e filo sottile, disegnati a mano sopra la stessa sfocatura. Disattivalo per la semplice satinatura."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przyciski, paski i pola wyszukiwania zyskują rozświetlony wygląd mrożonego szkła z iOS 26: jasna górna krawędź, delikatna soczewka i cienka linia, rysowane ręcznie na tym samym rozmyciu. Wyłącz, aby zostawić proste mrożenie."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Botões, barras e campos de pesquisa ganham o aspeto esmerilhado e iluminado do iOS 26: rebordo superior brilhante, uma lente subtil e um fio fino, desenhados à mão sobre o mesmo desfoque. Desliga-o para o esmerilhado simples."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кнопки, панели и строки поиска получают подсвеченный матовый вид iOS 26: яркая верхняя кромка, еле заметная линза и тонкий контур, нарисованные вручную поверх той же размытости. Выключите, чтобы вернуть простую заморозку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按钮、栏和搜索框获得 iOS 26 的磨砂发光外观：明亮的顶边、淡淡的光晕和细致的描边，在同样的模糊上手工叠加。关闭后回到朴素磨砂。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按鈕、列與搜尋框獲得 iOS 26 的磨砂發光外觀：明亮的頂邊、淡淡的光暈與細緻的描邊，在同樣的模糊上手工疊加。關閉後回到樸素磨砂。"
+          }
+        }
+      }
+    },
     "New design (preview)" : {
       "localizations" : {
         "de" : {
