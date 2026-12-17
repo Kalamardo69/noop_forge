@@ -2211,7 +2211,7 @@ private struct SettingsPageContent: View, Equatable {
         // than sliding it away — so this asks for the platform's reading of the intent rather
         // than reproducing ours. Below iOS 26 the modifier is inert and the row simply does
         // nothing, which is why it is not offered there.
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0) {
             FormRow(icon: SettingsIcon("dock.rectangle"), label: "Hide tab bar") {
                 Toggle("", isOn: $bottomBarAutoHide)
                     .labelsHidden()
