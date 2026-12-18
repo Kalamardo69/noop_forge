@@ -7,7 +7,7 @@ import AppKit
 import UIKit
 #endif
 import UniformTypeIdentifiers
-import PhotosUI
+import PhotosUI5
 import StrandDesign
 import StrandAnalytics
 import WhoopStore
