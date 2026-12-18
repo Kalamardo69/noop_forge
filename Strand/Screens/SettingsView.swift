@@ -4,7 +4,7 @@ import StrandCore
 import AppKit
 #endif
 #if os(iOS)
-import UIKit5
+import UIKit
 #endif
 import UniformTypeIdentifiers
 import PhotosUI
