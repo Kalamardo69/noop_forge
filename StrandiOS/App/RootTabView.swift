@@ -22,6 +22,20 @@ struct RootTabView: View {
     /// rides beside every gesture underneath it, so a sideways scroll through routines or a chart also
     /// moved the whole app to the next tab. The tab bar already does this job without the conflict.
     @AppStorage("noop.tabSwipe") private var tabSwipeEnabled = false
+    /// Settings ▸ Lab: the tab bar joins the Liquid Glass backport. Below iOS 26 the platform strip is
+    /// flat and full-width — no rounding, no lens — while every other floating surface got the glass
+    /// treatment, which left the one surface that frames every screen reading as the odd one out.
+    /// When on, `tabStack`/`moreTab` hide the system bar and the slab in `body` draws the same items
+    /// as a floating glass capsule. On iOS 26 the system bar already IS Liquid Glass, so it stands
+    /// down; Reduce Transparency opts the bar out with it (the capsule is the blur it forbids).
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @AppStorage(NoopGlassBackport.defaultsKey) private var glassBackport = true
+
+    /// Whether the backported glass tab bar replaces the system strip right now.
+    private var glassTabBar: Bool {
+        if #available(iOS 26.0, *) { return false }
+        return glassBackport && !reduceTransparency
+    }
 
     /// External entry points must wait until the mandatory first-run gates have completed. The root owns
     /// that state; keeping it explicit here prevents this shell's window-level sheet from covering a gate.
@@ -306,6 +320,25 @@ struct RootTabView: View {
     /// route keeps its index) and only changes what tag 1 shows (Health instead of Trends) and its place.
     private var tabOrder: [Int] { forgeDesign ? [0, 2, Self.forgeNutritionTag, 3, 1] : [0, 1, 2, 3, 4] }
 
+    /// The backported glass bar's items, in display order — the same titles, symbols and tags the
+    /// native `.tabItem`s show, so the slab it draws reads as the same bar. Static: the item set is
+    /// fixed per design; only the selection moves.
+    private static let forgeTabBarItems: [NoopGlassTabBarItem] = [
+        NoopGlassTabBarItem(tag: 0, title: "Today", symbol: "sun.max"),
+        NoopGlassTabBarItem(tag: 2, title: "Training", symbol: "figure.run"),
+        NoopGlassTabBarItem(tag: Self.forgeNutritionTag, title: "Nutrition", symbol: "fork.knife"),
+        NoopGlassTabBarItem(tag: 3, title: "Sleep", symbol: "moon"),
+        NoopGlassTabBarItem(tag: 1, title: "Health", symbol: "heart"),
+    ]
+
+    private static let classicTabBarItems: [NoopGlassTabBarItem] = [
+        NoopGlassTabBarItem(tag: 0, title: "Today", symbol: "square.grid.2x2"),
+        NoopGlassTabBarItem(tag: 1, title: "Trends", symbol: "chart.line.uptrend.xyaxis"),
+        NoopGlassTabBarItem(tag: 2, title: "Training", symbol: "dumbbell.fill"),
+        NoopGlassTabBarItem(tag: 3, title: "Sleep", symbol: "bed.double"),
+        NoopGlassTabBarItem(tag: 4, title: "More", symbol: "ellipsis"),
+    ]
+
     var body: some View {
         // The platform tab bar drives navigation. NOOP drew its own floating bar for one reason — a
         // native TabView can't host a centre item that overflows the bar, and the signature gold FAB
@@ -369,6 +402,23 @@ struct RootTabView: View {
             )
             // The minimized running workout, above the tab bar on every tab.
             .activeSessionMiniBar()
+            // The backported glass bar: the same items, selection and re-tap behaviour as the system
+            // strip it replaces (the bindings are the very ones the TabViews read), laid out as an
+            // inset so tab content stops above it and scrollables pass under it — the geometry the
+            // system bar had, now with the glass every other floating surface got.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if glassTabBar {
+                    NoopGlassTabBar(
+                        items: forgeDesign ? Self.forgeTabBarItems : Self.classicTabBarItems,
+                        selection: forgeDesign ? forgeSelection : nativeTabSelection,
+                        tint: forgeDesign ? ForgeColor.tabTint(forgeOpenTab) : StrandPalette.chargeColor,
+                        fillsOnSelect: forgeDesign
+                    )
+                    // The slab must not ride the keyboard: the system strip it replaced stayed at the
+                    // bottom under one, and a search field's slab rose over the middle of it.
+                    .ignoresSafeArea(.keyboard, edges: .bottom)
+                }
+            }
 
             // Draggable floating Coach button — an alternative entry to the Today banner, honouring the
             // user's Coach-entry preference. Floats over every tab; a tap opens the chat. The redesign has
@@ -1172,6 +1222,10 @@ struct RootTabView: View {
             .tabRouteDestinations()
         }
         .environment(\.scrollToTopSignal, scrollSignal)
+        // Liquid Glass backport: with the glass slab drawing the bar (see `glassTabBar`), hide the
+        // flat system strip. On the STACK — not the tab's root — so pushed destinations inherit the
+        // hidden bar too, and inside the tab because bar preferences are read from tab content.
+        .toolbar(glassTabBar ? .hidden : .automatic, for: .tabBar)
     }
 
     private func tab<V: View>(_ view: V, _ title: LocalizedStringKey, _ icon: String,
@@ -1259,6 +1313,8 @@ struct RootTabView: View {
             }
         }
         .onChangeCompat(of: path.wrappedValue.count) { _ in moreSearchFocused = false }
+        // Same stand-down as the primary tabs' `tabStack`, for the More stack.
+        .toolbar(glassTabBar ? .hidden : .automatic, for: .tabBar)
         // Scroll the More index to the top on an at-root re-tap (#198 follow-up); read by its ScreenScaffold.
         .environment(\.scrollToTopSignal, scrollSignal)
         .tabItem { Label("More", systemImage: "ellipsis") }

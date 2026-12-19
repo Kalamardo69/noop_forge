@@ -4810,7 +4810,7 @@ private struct SettingsPageContent: View, Equatable {
             #if os(iOS)
             // The one Lab switch that is ON by default: it keeps the iOS 26 look on the
             // versions the system cannot draw it on, rather than unlocking something new.
-            if #unavailable(iOS 26.0) {
+            if #unavailable(iOS 26.0, *) {
                 SettingsListGroup(title: "Liquid Glass",
                                   info: Text("The iOS 26 crystal look on the app's floating chrome, drawn by NOOP where the system has no glass (below iOS 26). On by default.")) {
                     labToggle("cube.transparent", "Liquid Glass look", isOn: $liquidGlassBackport,

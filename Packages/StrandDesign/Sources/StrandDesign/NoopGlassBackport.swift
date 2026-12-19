@@ -88,3 +88,93 @@ public extension View {
         modifier(NoopBackportedGlassModifier(shape: shape))
     }
 }
+
+// MARK: - Tab bar backport (iOS 17-25)
+
+/// One tab of the backported bar: the tag the shell selects, the localized title and the symbol the
+/// strip shows. The same keys the native `.tabItem` labels use, so no new strings exist.
+public struct NoopGlassTabBarItem: Identifiable {
+    public let tag: Int
+    public let title: LocalizedStringKey
+    public let symbol: String
+
+    public init(tag: Int, title: LocalizedStringKey, symbol: String) {
+        self.tag = tag
+        self.title = title
+        self.symbol = symbol
+    }
+
+    public var id: Int { tag }
+}
+
+/// The floating glass tab bar the iOS shell draws in place of the flat system strip on iOS 17-25
+/// while the Liquid Glass backport is on: the same slab look the other floating chrome got — one
+/// material blur over whatever scrolled underneath, lit top rim, lens, hairline, soft shadow —
+/// with the platform bar's own items, layout and re-tap behaviour (the shell hands over the very
+/// selection `Binding` the system bar read, so pop-to-root, refresh and scroll-to-top all keep
+/// working untouched).
+///
+/// The shell hides the system strip itself (`toolbar(.hidden, for: .tabBar)`) and owns the iOS 26
+/// and Reduce Transparency stand-downs; this view only draws.
+///
+/// Analysis migration required: no. Navigation stays the shell's: this view renders the state it
+/// is handed and routes taps through the binding it is given.
+public struct NoopGlassTabBar: View {
+    let items: [NoopGlassTabBarItem]
+    @Binding private var selection: Int
+    let tint: Color
+    /// The forge design fills a tab's symbol while that tab is open (what `forgeTabLabel` did for
+    /// the native bar); the classic design keeps the icons it always showed.
+    let fillsOnSelect: Bool
+
+    /// The slab's height, riding Dynamic Type the way the platform bar's does. Tall enough to clear
+    /// the floating session mini bar's 58pt anchor above the home-indicator line.
+    @ScaledMetric(relativeTo: .caption2) private var slabHeight: CGFloat = 54
+    @ScaledMetric(relativeTo: .body) private var symbolSize: CGFloat = 19
+
+    public init(items: [NoopGlassTabBarItem], selection: Binding<Int>, tint: Color, fillsOnSelect: Bool) {
+        self.items = items
+        self._selection = selection
+        self.tint = tint
+        self.fillsOnSelect = fillsOnSelect
+    }
+
+    public var body: some View {
+        HStack(spacing: 0) {
+            ForEach(items) { item in
+                tab(item)
+            }
+        }
+        .frame(height: slabHeight)
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 12)
+        .noopBackportedGlass(in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        // The shell's crossfade timing (README §Motion), so the tint swap reads as one motion.
+        .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24), value: selection)
+    }
+
+    /// One item: symbol over caption, the platform stack, tinted while open and secondary at rest,
+    /// with a full-height hit target so the tap zones match the strip it replaces.
+    private func tab(_ item: NoopGlassTabBarItem) -> some View {
+        let open = selection == item.tag
+        return Button {
+            selection = item.tag
+        } label: {
+            VStack(spacing: 2) {
+                Image(systemName: item.symbol)
+                    .font(.system(size: symbolSize, weight: .medium))
+                Text(item.title)
+                    .font(.caption2)
+                    .lineLimit(1)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: slabHeight)
+            .foregroundStyle(open ? tint : Color.secondary)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .environment(\.symbolVariants, open && fillsOnSelect ? .fill : .none)
+        .accessibilityLabel(Text(item.title))
+        .accessibilityAddTraits(open ? .isSelected : [])
+    }
+}
